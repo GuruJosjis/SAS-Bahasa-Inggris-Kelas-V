@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAS Ganjil - Bahasa Inggris Kelas V | SD Negeri Gajah 1</title>
+    <style>
+        :root {
+            --primary: #0066b2;
+            --primary-dark: #00447c;
+            --secondary: #00a8e8;
+            --bg-light: #f0f6fc;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BANNER AWAL SESUAI GAMBAR */
+        .hero-banner {
+            background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 50%, #bae6fd 100%);
+            border-bottom: 4px solid var(--primary);
+            padding: 25px 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 102, 178, 0.1);
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,168,232,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .logo-box {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+        }
+
+        .banner-text {
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            .banner-text {
+                text-align: center;
+            }
+            .logo-box {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        .banner-text h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .banner-text h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .banner-text h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .banner-text p {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 2px;
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+
+        /* FORM LOGIN SISWA */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .info-rules {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        /* HEADER UJIAN STICKY */
+        .exam-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .student-meta {
+            font-size: 0.85rem;
+        }
+        .student-meta strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .timer-box {
+            background: #ef4444;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* STYLING SOAL */
+        .section-title {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 25px 0 15px 0;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .q-number {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .q-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .q-image {
+            margin: 10px 0 14px 0;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* PILIHAN GANDA */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: #93c5fd;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+
+        .option-label.selected {
+            background: #eff6ff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ISIAN & URAIAN */
+        .input-short {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .input-essay {
+            width: 100%;
+            min-height: 90px;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        /* HALAMAN SELESAI */
+        .finish-box {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 20px auto;
+        }
+
+        /* FOOTER & PANEL GURU */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .teacher-trigger {
+            cursor: pointer;
+            text-decoration: underline;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER STICKY SAAT UJIAN BERLANGSUNG -->
+    <div id="examStickyHeader" class="exam-header hidden">
+        <div class="student-meta">
+            <strong id="displayStudentName">Nama Siswa</strong>
+            <span>No. Absen: <span id="displayStudentAbsen">-</span> | Kelas V</span>
+        </div>
+        <div class="timer-box" id="timerDisplay">90:00</div>
+    </div>
+
+    <!-- BANNER UTAMA -->
+    <div id="mainBanner" class="hero-banner">
+        <div class="banner-content">
+            <!-- LOGO SD NEGERI GAJAH 1 -->
+            <div class="logo-box">
+                <svg viewBox="0 0 200 220" width="100%" height="100%">
+                    <path d="M100 10 L190 45 L175 145 Q155 190 100 212 Q45 190 25 145 L10 45 Z" fill="#005a32" stroke="#000" stroke-width="3"/>
+                    <path d="M178 125 L175 145 Q155 190 100 212 Q45 190 25 145 L22 125 L100 155 Z" fill="#d9251d"/>
+                    <path d="M100 20 L180 51 L167 141 Q148 181 100 201 Q52 181 33 141 L20 51 Z" fill="#ffffff" stroke="#facc15" stroke-width="5"/>
+                    <polygon points="100,25 105,38 119,38 108,46 112,59 100,51 88,59 92,46 81,38 95,38" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+                    <text x="42" y="82" font-size="11" font-weight="900" fill="#000" transform="rotate(-18 42,82)">NGORO</text>
+                    <text x="122" y="70" font-size="11" font-weight="900" fill="#000" transform="rotate(18 122,70)">JOMBANG</text>
+                    <path d="M55 145 A45 45 0 0 1 145 145 Z" fill="#005a32"/>
+                    <path d="M65 130 Q100 120 135 130 M58 140 Q100 132 142 140 M100 100 L100 145 M80 105 Q75 125 75 145 M120 105 Q125 125 125 145" stroke="#fff" stroke-width="2" fill="none"/>
+                    <circle cx="72" cy="96" r="8" fill="#d9251d"/>
+                    <path d="M62 106 Q60 135 88 145 Q73 128 75 106 Z" fill="#d9251d"/>
+                    <circle cx="128" cy="96" r="8" fill="#0088cc"/>
+                    <path d="M138 106 Q140 135 112 145 Q127 128 125 106 Z" fill="#0088cc"/>
+                    <rect x="94" y="95" width="12" height="50" fill="#111"/>
+                    <path d="M100 58 Q112 72 106 88 Q100 94 94 88 Q85 75 100 58 Z" fill="#d9251d"/>
+                    <path d="M50 140 L100 148 L150 140 L150 172 L100 180 L50 172 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+                    <line x1="100" y1="148" x2="100" y2="180" stroke="#000" stroke-width="2.5"/>
+                    <path d="M132 135 L140 142 L112 170 L104 172 L106 164 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="banner-text">
+                <h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+                <h2>BAHASA INGGRIS - KELAS V</h2>
+                <h3>SD NEGERI GAJAH 1 NGORO JOMBANG</h3>
+                <p>TAHUN PELAJARAN 2026/2027</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- HALAMAN 1: LOGIN IDENTITAS SISWA -->
+        <div id="loginScreen" class="card">
+            <h3 style="margin-bottom: 15px; color: var(--primary-dark);">Identitas Peserta Ujian</h3>
+            <div class="info-rules">
+                <strong>Petunjuk Pengerjaan:</strong>
+                <ul style="margin-left: 18px; margin-top: 5px;">
+                    <li>Mata Pelajaran: <strong>Bahasa Inggris (Kelas V)</strong></li>
+                    <li>Waktu Pengerjaan: <strong>90 Menit</strong></li>
+                    <li>Jumlah Soal: 15 Pilihan Ganda, 10 Isian Singkat, dan 5 Uraian.</li>
+                    <li>Isilah Nama Lengkap dan Nomor Absen dengan benar sebelum memulai.</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="studentName">Nama Lengkap Siswa *</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Contoh: Ahmad Budi Santoso" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentAbsen">Nomor Absen *</label>
+                <input type="number" id="studentAbsen" class="form-control" placeholder="Contoh: 12" min="1" max="50" required>
+            </div>
+
+            <button class="btn" onclick="startExam()">MULAI UJIAN SEKARANG</button>
+        </div>
+
+        <!-- HALAMAN 2: LEMBAR SOAL UJIAN -->
+        <div id="examScreen" class="hidden">
+            <form id="examForm" onsubmit="event.preventDefault(); confirmSubmit();">
+                
+                <!-- BAGIAN I: PILIHAN GANDA -->
+                <div class="section-title">I. PILIHLAH SALAH SATU JAWABAN A, B, C, ATAU D YANG PALING BENAR!</div>
+                <div id="mcContainer"></div>
+
+                <!-- BAGIAN II: ISIAN SINGKAT -->
+                <div class="section-title">II. ISILAH TITIK-TITIK DI BAWAH INI DENGAN JAWABAN YANG BENAR!</div>
+                <div id="shortContainer"></div>
+
+                <!-- BAGIAN III: URAIAN -->
+                <div class="section-title">III. BACA SOAL DENGAN TELITI DAN JAWAB SECARA TERSTRUKTUR, DAN MENGGUNAKAN ARGUMEN YANG JELAS!</div>
+                <div id="essayContainer"></div>
+
+                <div class="card" style="text-align: center; margin-top: 25px;">
+                    <p style="margin-bottom: 15px; font-weight: 600;">Pastikan semua soal telah diperiksa kembali sebelum mengirim jawaban.</p>
+                    <button type="submit" id="submitBtn" class="btn btn-success">KIRIM JAWABAN UJIAN</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- HALAMAN 3: KONFIRMASI SELESAI (TANPA MENAMPILKAN NILAI KE SISWA) -->
+        <div id="finishScreen" class="card finish-box hidden">
+            <div class="check-circle">✓</div>
+            <h2 style="color: var(--success); margin-bottom: 10px;">Jawaban Berhasil Dikirim!</h2>
+            <p style="font-size: 1.05rem; margin-bottom: 20px;">Terima kasih telah mengerjakan <strong>Sumatif Akhir Semester Ganjil - Bahasa Inggris</strong>.</p>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; max-width: 400px; margin: 0 auto 20px auto; text-align: left;">
+                <p><strong>Nama:</strong> <span id="finishName"></span></p>
+                <p><strong>No. Absen:</strong> <span id="finishAbsen"></span></p>
+                <p><strong>Sekolah:</strong> SD Negeri Gajah 1</p>
+                <p><strong>Status Pengiriman:</strong> <span id="sheetStatus" style="font-weight: bold;">Mengirim ke Server...</span></p>
+            </div>
+            <p style="font-size: 0.9rem; color: #64748b;">Silakan tutup halaman ini atau serahkan HP kepada pengawas ujian.</p>
+        </div>
+
+        <!-- HALAMAN 4: REKAP CADANGAN LOKAL KHUSUS GURU -->
+        <div id="teacherPanel" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <h3 style="color: var(--primary-dark);">Rekap Cadangan Lokal - SD Negeri Gajah 1</h3>
+                <button class="btn" style="width: auto; padding: 8px 14px; font-size: 0.85rem;" onclick="closeTeacherPanel()">Tutup Panel</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #64748b; margin-top: 5px;">Data utama otomatis masuk ke Google Sheets Anda. Tabel ini adalah cadangan di perangkat ini.</p>
+            
+            <div style="margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-success" style="width: auto; padding: 10px 15px; font-size: 0.9rem;" onclick="exportCSV()">Download Rekap Excel (CSV)</button>
+                <button class="btn" style="width: auto; padding: 10px 15px; font-size: 0.9rem; background: var(--
